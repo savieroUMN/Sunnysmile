@@ -1,0 +1,53 @@
+# 1 VPS Jakarta 4vCPU/8GB — Bun API + Next.js + EMQX/Mosquitto + Redis + Caddy di host yang sama (latency ~200ms)
+services:
+  api:
+    build: ./backend
+    container_name: sunny-api
+    ports: ["3000:3000"]
+    environment:
+      PORT: 3000
+      DATABASE_URL: ${DATABASE_URL:?isi pooler Supavisor 6543}
+      DIRECT_URL: ${DIRECT_URL:?isi direct 5432}
+      REDIS_URL: redis://redis:6379
+      MQTT_URL: mqtt://mqtt:1883
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?32char+}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?32char+}
+    depends_on: [redis, mqtt]
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    container_name: sunny-web
+    ports: ["3001:3001"]
+    environment:
+      NEXT_PUBLIC_API_URL: https://api.sunnysmile.id
+      NEXT_PUBLIC_WS_URL: wss://api.sunnysmile.id/ws/attendance
+    restart: unless-stopped
+
+  mqtt:
+    # Prod: EMQX 5. Dev/UTS: Mosquitto 2.x (cukup, ringan)
+    image: eclipse-mosquitto:2
+    container_name: sunny-mqtt
+    ports: ["1883:1883"]
+    volumes: ["./infra/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine # boleh ganti valkey/valkey:7
+    container_name: sunny-redis
+    ports: ["6379:6379"]
+    volumes: ["redis-data:/data"]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: sunny-caddy
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data", "caddy-config:/config"]
+    depends_on: [api, web]
+    restart: unless-stopped
+
+volumes:
+  redis-data: {}
+  caddy-data: {}
+  caddy-config: {}

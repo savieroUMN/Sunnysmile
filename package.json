@@ -1,0 +1,27 @@
+{
+  "name": "sunnysmile-absensi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arsitektur absensi RFID klinik gigi SunnySmile — ESP32 + Bun(Hono) + Next.js + Supabase Postgres + Redis + EMQX",
+  "workspaces": ["frontend", "backend", "packages/*"],
+  "scripts": {
+    "dev:api": "bun --hot run backend/src/index.ts",
+    "dev:backend": "bun --hot run backend/src/index.ts",
+    "dev:web": "bun --cwd frontend dev",
+    "dev:frontend": "bun --cwd frontend dev",
+    "test": "bun test",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "db:generate": "bun --cwd backend drizzle-kit generate --config=drizzle.config.ts",
+    "db:migrate": "bun --cwd backend drizzle-kit migrate --config=drizzle.config.ts",
+    "db:seed": "bun --cwd backend run src/seed.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "typescript": "5.7.2"
+  },
+  "engines": {
+    "bun": ">=1.2.0",
+    "node": ">=22"
+  }
+}

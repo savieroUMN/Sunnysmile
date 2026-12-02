@@ -1,0 +1,5 @@
+# Registry npm resmi (registry.npmjs.org) tidak bisa diakses dari jaringan ini
+# (timeout), jadi pakai mirror resmi Yarn (Cloudflare, isi = npm).
+# Kalau nanti pindah jaringan normal, hapus blok [install] di bawah ini.
+[install]
+registry = "https://registry.yarnpkg.com"

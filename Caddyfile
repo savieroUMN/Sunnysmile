@@ -1,0 +1,8 @@
+# Caddy reverse proxy + TLS otomatis
+api.sunnysmile.id {
+  reverse_proxy 127.0.0.1:3000
+}
+app.sunnysmile.id {
+  reverse_proxy 127.0.0.1:3001
+}
+# mqtt.sunnysmile.id TCP 1883 diteruskan di firewall/VPC ke service mqtt (bukan via Caddy HTTP)

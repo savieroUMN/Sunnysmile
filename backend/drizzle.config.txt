@@ -1,0 +1,9 @@
+[drizzle]
+dialect = "postgresql"
+schema = "./src/schema.ts"
+out = "./drizzle"
+
+[db]
+# Prod: Supabase pooler (Supavisor) — cukup 2 URL ini, tanpa supabase-js di frontend
+# DATABASE_URL="postgresql://postgres:[pw]@db.xxx.supabase.co:6543/postgres?pgbouncer=true"
+# DIRECT_URL="postgresql://postgres:[pw]@db.xxx.supabase.co:5432/postgres"

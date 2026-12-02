@@ -1,0 +1,29 @@
+{
+  "name": "@sunnysmile/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot run src/index.ts",
+    "start": "bun run src/index.ts",
+    "test": "bun test",
+    "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
+    "db:migrate": "drizzle-kit migrate --config=drizzle.config.ts",
+    "db:seed": "bun run src/seed.ts",
+    "db:setup": "bun run src/seed.ts"
+  },
+  "dependencies": {
+    "@sunnysmile/shared": "workspace:*",
+    "hono": "^4.7.0",
+    "@hono/zod-validator": "^0.4.3",
+    "zod": "^4.0.0",
+    "drizzle-orm": "^0.39.0",
+    "postgres": "^3.4.5",
+    "jose": "^5.10.0",
+    "bcrypt": "^5.1.1",
+    "@types/bcrypt": "^5.0.2",
+    "mqtt": "^5.10.0",
+    "ioredis": "^5.4.0",
+    "drizzle-kit": "^0.30.0"
+  }
+}
